@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.python_packages/
+
+# Django local data and generated files
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Deployment/build artifacts
+.azure-deploy/
+build/
+dist/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
