@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer une notification - MONAPOWER{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Supprimer une notification</h1>
+
+    <div class="alert alert-warning">
+        Êtes-vous sûre de vouloir supprimer la notification
+        <strong>{{ notification.get_type_notification_display }}</strong>
+        (échéance le {{ notification.date_echeance|date:"d/m/Y" }}) ?
+        {% if notification.message %}
+            <br><em>{{ notification.message }}</em>
+        {% endif %}
+        Cette action est irréversible.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="{% url 'notification_list' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+{% endblock %}

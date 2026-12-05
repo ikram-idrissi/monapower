@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Modifier un appel d'offres{% else %}Ajouter un appel d'offres{% endif %} - MONAPOWER
+{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">
+        {% if form.instance.pk %}
+            Modifier un appel d'offres
+        {% else %}
+            Ajouter un appel d'offres
+        {% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{% url 'tender_list' %}" class="btn btn-outline-secondary">Retour</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des dépenses - MONAPOWER{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="h3 mb-0">
+            Liste des dépenses
+        </h1>
+
+        <div class="d-flex gap-2">
+
+            <input
+                type="text"
+                id="searchExpense"
+                class="form-control"
+                placeholder="🔍 Rechercher une dépense..."
+                style="width:320px;">
+
+            <a href="{% url 'expense_add' %}" class="btn btn-primary">
+                Ajouter une dépense
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table id="expenseTable" class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Projet</th>
+                    <th>Catégorie</th>
+                    <th>Description</th>
+                    <th>Montant</th>
+                    <th>Date de la dépense</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.project.reference }}</td>
+                    <td>{{ expense.categorie_affichee }}</td>
+                    <td>{{ expense.description }}</td>
+                    <td>{{ expense.montant }}</td>
+                    <td>{{ expense.date_depense|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'expense_edit' expense.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Modifier
+                        </a>
+                        <a href="{% url 'expense_delete' expense.pk %}" class="btn btn-sm btn-outline-danger">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        Aucune dépense enregistrée pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+    document.getElementById("searchExpense").addEventListener("keyup", function(){
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#expenseTable tbody tr");
+
+        rows.forEach(function(row){
+
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+    </script>
+{% endblock %}

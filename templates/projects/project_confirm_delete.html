@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer un projet - MONAPOWER{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Supprimer un projet</h1>
+
+    <div class="alert alert-warning">
+        Êtes-vous sûre de vouloir supprimer le projet
+        <strong>{{ project.reference }}</strong> ? Cette action est irréversible.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="{% url 'project_list' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+{% endblock %}

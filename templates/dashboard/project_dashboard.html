@@ -1,0 +1,429 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard projet - MONAPOWER{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    {{ project.reference }}
+</h1>
+
+<!-- Cartes KPI -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-3">
+            <i class="bi bi-bank fs-2 text-primary"></i>
+            <h6 class="mt-2">Marché</h6>
+            <h4>{{ montant_marche|floatformat:0 }} DH</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-3">
+            <i class="bi bi-cash-stack fs-2 text-danger"></i>
+            <h6 class="mt-2">Dépenses</h6>
+            <h4>{{ total_depenses|floatformat:0 }} DH</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-3">
+            <i class="bi bi-receipt fs-2 text-success"></i>
+            <h6 class="mt-2">Décomptes</h6>
+            <h4>{{ total_decomptes|floatformat:0 }} DH</h4>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-3">
+            <i class="bi bi-wallet2 fs-2 text-warning"></i>
+            <h6 class="mt-2">Budget restant</h6>
+            <h4>{{ budget_restant|floatformat:0 }} DH</h4>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+            <h5 class="mb-4">
+                <i class="bi bi-folder2-open text-primary me-2"></i>
+                Informations du projet
+            </h5>
+
+            <div class="info-item">
+                <span>Objet</span>
+                <strong>{{ project.objet }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Maître d'ouvrage</span>
+                <strong>{{ project.maitre_ouvrage }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Responsable</span>
+                <strong>{{ project.responsable|default:"Non renseigné" }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Avancement saisi</span>
+                <strong>{% if project.avancement != None %}{{ project.avancement|floatformat:1 }} %{% else %}Non renseigné{% endif %}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Entreprise</span>
+                <strong>{{ project.tender.get_entreprise_display }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Date de commencement</span>
+                <strong>{{ project.date_commencement }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Statut</span>
+
+                {% if project.statut == 'en_cours' %}
+                    <span class="badge bg-primary">En cours</span>
+                {% else %}
+                    <span class="badge bg-success">Terminé</span>
+                {% endif %}
+
+            </div>
+
+            <div class="info-item">
+                <span>Délai du marché</span>
+                <strong>{{ project.duree_mois }} mois</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Réception provisoire</span>
+                <strong>{{ project.date_reception_provisoire }}</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Réception définitive</span>
+                <strong>{{ project.date_reception_definitive }}</strong>
+            </div>
+            <div class="info-item">
+                <span>Nombre de décomptes</span>
+                <strong>{{ project.nombre_decomptes }}</strong>
+            </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="mb-4">
+                    <i class="bi bi-graph-up-arrow text-success me-2"></i>
+                    Indicateurs financiers
+                </h5>
+
+                <div class="info-item">
+                    <span>Total dépenses</span>
+                    <strong>{{ total_depenses|floatformat:0 }} DH</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Total décomptes</span>
+                    <strong>{{ total_decomptes|floatformat:0 }} DH</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Montant du marché</span>
+                    <strong>{{ montant_marche|floatformat:0 }} DH</strong>
+                </div>
+                <div class="info-item">
+                    <span>Révision des prix</span>
+
+                    {% if revision_prix >= 0 %}
+                        <strong class="text-success">
+                            +{{ revision_prix|floatformat:0 }} DH
+                        </strong>
+                    {% else %}
+                        <strong class="text-danger">
+                            {{ revision_prix|floatformat:0 }} DH
+                        </strong>
+                    {% endif %}
+                </div>
+                <div class="info-item">
+                    <span>Pénalité de retard</span>
+
+                    {% if penalite_retard > 0 %}
+                        <strong class="text-danger">
+                            -{{ penalite_retard|floatformat:0 }} DH
+                        </strong>
+                    {% else %}
+                        <strong>0 DH</strong>
+                    {% endif %}
+
+                </div>
+                <div class="info-item">
+                    <span>Montant exécuté</span>
+                    <strong>{{ montant_execute|floatformat:0 }} DH</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Marge</span>
+
+                    {% if marge >= 0 %}
+                        <strong class="text-success">
+                            {{ marge|floatformat:0 }} DH
+                        </strong>
+                    {% else %}
+                        <strong class="text-danger">
+                            {{ marge|floatformat:0 }} DH
+                        </strong>
+                    {% endif %}
+
+                </div>
+
+                <div class="info-item">
+                    <span>Budget restant</span>
+                    <strong>{{ budget_restant|floatformat:0 }} DH</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Marché réalisé</span>
+                    <strong>{{ pourcentage_marche }} %</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Dépenses</span>
+                    <strong>{{ pourcentage_depenses }} %</strong>
+                </div>
+
+                <p><strong>% dépenses :</strong> {{ pourcentage_depenses }} %</p>
+
+                <h6 class="mt-4 mb-2">
+                    Avancement du marché
+                </h6>
+
+                <div class="progress modern-progress">
+
+                    <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        style="width: {{ pourcentage_marche }}%;"
+                        aria-valuenow="{{ pourcentage_marche }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        {{ pourcentage_marche }} %
+
+                    </div>
+
+                </div>
+                <h6 class="mt-4 mb-3">
+                    État du projet
+                </h6>
+
+                {% if etat_projet == 'rentable' %}
+
+                <div class="project-state state-success">
+
+                    <i class="bi bi-check-circle-fill fs-2"></i>
+
+                    <div>
+
+                        <h5>Projet rentable</h5>
+
+                        <small>
+                            Les dépenses restent maîtrisées.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                {% elif etat_projet == 'equilibre' %}
+
+                <div class="project-state state-warning">
+
+                    <i class="bi bi-exclamation-circle-fill fs-2"></i>
+
+                    <div>
+
+                        <h5>Projet à l'équilibre</h5>
+
+                        <small>
+                            Surveiller les dépenses.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="project-state state-danger">
+
+                    <i class="bi bi-x-circle-fill fs-2"></i>
+
+                    <div>
+
+                        <h5>Projet déficitaire</h5>
+
+                        <small>
+                            Les dépenses dépassent le budget.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+                
+                <h6 class="mt-4 mb-2">
+                    Progression des dépenses
+                </h6>
+
+                <div class="progress modern-progress">
+
+                    <div
+                        class="progress-bar bg-danger"
+                        role="progressbar"
+                        style="width: {{ pourcentage_depenses }}%;"
+                        aria-valuenow="{{ pourcentage_depenses }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        {{ pourcentage_depenses }} %
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card mt-4">
+    <div class="card-header">
+        <h4>
+            <i class="bi bi-clipboard2-check me-2 text-primary"></i>
+            Suivi administratif
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <h5 class="mb-3">
+                <i class="bi bi-calendar-check me-2 text-success"></i>
+                Réceptions
+            </h5>
+
+            <div class="admin-item">
+                <span>Réception provisoire effectuée</span>
+                {{ projet_form.reception_provisoire_effectuee }}
+            </div>
+
+            <div class="admin-item">
+                <span>Réception définitive effectuée</span>
+                {{ projet_form.reception_definitive_effectuee }}
+            </div>
+
+            {% if tender_form %}
+
+                <hr>
+
+                <h5 class="mt-4 mb-3">
+                    <i class="bi bi-shield-lock me-2 text-warning"></i>
+                    Cautions
+                </h5>
+
+                <div class="admin-item">
+                    <span>Caution définitive préparée</span>
+                    {{ tender_form.caution_definitive_preparee }}
+                </div>
+
+                <div class="admin-item">
+                    <span>Caution provisoire récupérée</span>
+                    {{ tender_form.caution_provisoire_recuperee }}
+                </div>
+
+            {% endif %}
+
+            <button type="submit" class="btn btn-success px-4 py-2">
+                Enregistrer
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body">
+
+        <h4>Répartition des dépenses</h4>
+
+        <div style="max-width:500px; height:380px; margin:auto;">
+
+            <canvas id="depensesChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+{{ categories|json_script:"depenses-chart-labels" }}
+{{ montants|json_script:"depenses-chart-values" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const ctx = document.getElementById('depensesChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: JSON.parse(document.getElementById('depenses-chart-labels').textContent),
+
+        datasets: [{
+
+            data: JSON.parse(document.getElementById('depenses-chart-values').textContent)
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des notifications - MONAPOWER{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="h3 mb-0">
+            Liste des notifications
+        </h1>
+
+        <div class="d-flex gap-2">
+
+            <input
+                type="text"
+                id="searchNotification"
+                class="form-control"
+                placeholder="🔍 Rechercher une notification..."
+                style="width:320px;">
+
+            <a href="{% url 'notification_add' %}" class="btn btn-primary">
+                Ajouter une notification
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table id="notificationTable" class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Type de notification</th>
+                    <th>Message</th>
+                    <th>Date d'échéance</th>
+                    <th>Statut</th>
+                    <th>Projet concerné</th>
+                    <th>Appel d'offres concerné</th>
+                    <th>Décompte concerné</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for notification in notifications %}
+                <tr>
+                    <td>
+
+                    {% if "provisoire" in notification.type_notification %}
+
+                        <span class="badge bg-warning text-dark">
+                            {{ notification.get_type_notification_display }}
+                        </span>
+
+                    {% elif "definitive" in notification.type_notification %}
+
+                        <span class="badge bg-primary">
+                            {{ notification.get_type_notification_display }}
+                        </span>
+
+                    {% elif "facture" in notification.type_notification %}
+
+                        <span class="badge bg-danger">
+                            {{ notification.get_type_notification_display }}
+                        </span>
+
+                    {% elif "caution" in notification.type_notification %}
+
+                        <span class="badge bg-success">
+                            {{ notification.get_type_notification_display }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            {{ notification.get_type_notification_display }}
+                        </span>
+
+                    {% endif %}
+
+                    </td>
+                    <td>{{ notification.message }}</td>
+                    <td>{{ notification.date_echeance|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if notification.is_read %}
+
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Lue
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                <i class="bi bi-bell-fill me-1"></i>
+                                Non lue
+                            </span>
+
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if notification.project %}
+                            {{ notification.project.reference }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if notification.tender %}
+                            {{ notification.tender.reference }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if notification.decompte %}
+                            N°{{ notification.decompte.numero }} ({{ notification.decompte.project.reference }})
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>
+
+                        <a href="{% url 'notification_edit' notification.pk %}"
+                        class="btn btn-sm btn-outline-primary"
+                        title="Modifier">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </a>
+
+                        <a href="{% url 'notification_delete' notification.pk %}"
+                        class="btn btn-sm btn-outline-danger"
+                        title="Supprimer">
+
+                            <i class="bi bi-trash"></i>
+
+                        </a>
+
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">
+                        Aucune notification enregistrée pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+    document.getElementById("searchNotification").addEventListener("keyup", function(){
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#notificationTable tbody tr");
+
+        rows.forEach(function(row){
+
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+    </script>
+{% endblock %}

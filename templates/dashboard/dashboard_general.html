@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Gestion des Marchés{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Tableau de bord général</h1>
+
+<div class="alert alert-primary rounded-4 border-0 shadow-sm mb-4">
+    <h5 class="mb-1">
+        Bonjour👋
+    </h5>
+    <small>
+        Bienvenue sur votre plateforme de gestion des marchés.
+    </small>
+</div>
+
+{% if has_demo_data %}
+<div class="alert alert-info border-0 shadow-sm" role="status">
+    <strong>Environnement de démonstration :</strong> les références <code>DEMO-MP26</code> désignent des exemples fictifs.
+    Les lignes sans ce préfixe restent vos données habituelles.
+</div>
+{% endif %}
+
+<!-- Cartes statistiques -->
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-5 g-4 mb-5">
+
+    <div class="col-lg-2 col-md-4 col-sm-6">
+
+        <a href="{% url 'project_list' %}"
+        class="text-decoration-none text-dark">
+
+            <div class="card dashboard-card h-100 text-center p-2">
+            <div class="card-body">
+                <i class="bi bi-folder2-open fs-1 text-primary mb-3"></i>
+                <h2 class="fw-bold">{{ total_projects }}</h2>
+                <h5>Projets</h5>
+                <small class="text-muted">
+                    Nombre total de projets
+                </small>
+            </div>
+        </div>
+        </a>
+    </div>
+    
+
+    <div class="col">
+
+        <a href="{% url 'tender_list' %}" class="text-decoration-none text-dark">
+
+            <div class="card dashboard-card h-100 text-center p-2">
+            <div class="card-body">
+                <i class="bi bi-file-earmark-text fs-1 text-success mb-3"></i>
+                <h2 class="fw-bold">{{ total_tenders }}</h2>
+                <h5>Appels d'offres</h5>
+                <small class="text-muted">
+                    Dossiers enregistrés
+                </small>
+            </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col">
+
+        <a href="{% url 'decompte_list' %}" class="text-decoration-none text-dark">
+
+            <div class="card dashboard-card h-100 text-center p-2">
+                <div class="card-body">
+                    <i class="bi bi-receipt fs-1 text-info mb-3"></i>
+                    <h2 class="fw-bold">{{ total_decomptes }}</h2>
+                    <h5>Décomptes</h5>
+                    <small class="text-muted">
+                        Décomptes créés
+                    </small>
+                </div>
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col">
+
+        <a href="{% url 'expense_list' %}" class="text-decoration-none text-dark">
+
+            <div class="card dashboard-card h-100 text-center p-2">
+                <div class="card-body">
+                    <i class="bi bi-cash-stack fs-1 text-danger mb-3"></i>
+                    <h2 class="fw-bold">{{ total_expenses }}</h2>
+                    <h5>Dépenses</h5>
+                    <small class="text-muted">
+                        Dépenses enregistrées
+                    </small>
+                </div>
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col">
+
+        <a href="{% url 'notification_list' %}" class="text-decoration-none text-dark">
+
+            <div class="card dashboard-card h-100 text-center p-2">
+                <div class="card-body">
+                    <i class="bi bi-bell fs-1 text-warning mb-3"></i>
+                    <h2 class="fw-bold">{{ notifications_non_lues }}</h2>
+                    <h5>Notifications</h5>
+                    <small class="text-muted">
+                        Non lues
+                    </small>
+                </div>
+            </div>
+
+        </a>
+
+    </div>
+</div>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-5">
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">En cours</small><div class="h3 mb-0">{{ projects_in_progress }}</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Terminés</small><div class="h3 mb-0">{{ projects_completed }}</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">En retard</small><div class="h3 mb-0 text-danger">{{ projects_overdue }}</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Budget des marchés</small><div class="h5 mb-0">{{ total_budget|floatformat:0 }} DH</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Dépenses saisies</small><div class="h5 mb-0">{{ total_expense_amount|floatformat:0 }} DH</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Écart budget / dépenses</small><div class="h5 mb-0">{{ budget_expense_variance|floatformat:0 }} DH</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Décomptes cumulés</small><div class="h5 mb-0">{{ total_billed|floatformat:0 }} DH</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Avancement moyen saisi</small><div class="h5 mb-0">{% if average_progress != None %}{{ average_progress|floatformat:1 }} %{% else %}—{% endif %}</div></div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body"><small class="text-muted">Appels en attente</small><div class="h3 mb-0">{{ pending_tenders }}</div></div></div></div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body"><h5>Projets par statut</h5><div style="height:280px"><canvas id="projectStatusChart"></canvas></div></div></div></div>
+    <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body"><h5>Dépenses mensuelles (6 mois)</h5><div style="height:280px"><canvas id="monthlyExpenseChart"></canvas></div></div></div></div>
+    <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body"><h5>Appels d’offres par statut</h5><div style="height:280px"><canvas id="tenderStatusChart"></canvas></div></div></div></div>
+</div>
+
+<hr>
+{% if alertes %}
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-warning text-dark">
+
+        <h5 class="mb-0">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Alertes importantes
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        {% for alerte in alertes %}
+
+        <div class="alert-item">
+
+            <span>
+                {{ alerte.message }}
+            </span>
+
+            {% if alerte.project %}
+
+                <a href="{% url 'project_dashboard' alerte.project.pk %}"
+                class="btn btn-primary btn-sm">
+                    Voir le projet
+                </a>
+
+            {% elif alerte.tender %}
+
+                <a href="{% url 'tender_list' %}"
+                class="btn btn-primary btn-sm">
+                    Voir
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h3 class="mb-0">
+        <i class="bi bi-folder2-open me-2"></i>
+        Liste des projets
+    </h3>
+
+    <input
+        type="text"
+        id="searchProject"
+        class="form-control"
+        placeholder="🔍 Rechercher un projet..."
+        style="max-width:320px;">
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Référence</th>
+
+            <th>Maître d'ouvrage</th>
+
+            <th>Date de commencement</th>
+
+            <th>Statut</th>
+
+            <th>Dashboard</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for project in projects %}
+
+        <tr>
+
+            <td>{{ project.reference }}</td>
+
+            <td>{{ project.maitre_ouvrage }}</td>
+
+            <td>{{ project.date_commencement }}</td>
+
+            <td>
+
+                {% if project.statut == 'en_cours' %}
+
+                    <span class="badge bg-primary px-3 py-2">
+                        En cours
+                    </span>
+
+                {% elif project.statut == 'termine' %}
+
+                    <span class="badge bg-success px-3 py-2">
+                        Terminé
+                    </span>
+
+                {% endif %}
+
+            </td>
+            <td>
+
+                <a href="{% url 'project_dashboard' project.pk %}"
+                    class="btn btn-primary btn-sm">
+
+                    Voir le dashboard
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% empty %}
+
+        <tr>
+
+            <td colspan="5">
+
+                Aucun projet disponible.
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>Chiffre d'affaires annuel - MONAPOWER SARL</h4>
+
+                <div style="height:400px;">
+                    <canvas id="monapowerChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>Chiffre d'affaires annuel - Mourad Traitement</h4>
+
+                <div style="height:400px;">
+                    <canvas id="mouradChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{{ annees_monapower|json_script:"ca-monapower-years" }}
+{{ ca_monapower|json_script:"ca-monapower-values" }}
+{{ annees_mourad|json_script:"ca-mourad-years" }}
+{{ ca_mourad|json_script:"ca-mourad-values" }}
+{{ project_status_labels|json_script:"project-status-labels" }}
+{{ project_status_values|json_script:"project-status-values" }}
+{{ tender_status_labels|json_script:"tender-status-labels" }}
+{{ tender_status_values|json_script:"tender-status-values" }}
+{{ monthly_expense_labels|json_script:"monthly-expense-labels" }}
+{{ monthly_expense_values|json_script:"monthly-expense-values" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+document.getElementById("searchProject").addEventListener("keyup", function(){
+
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll("tbody tr").forEach(function(row){
+
+        row.style.display =
+            row.textContent.toLowerCase().includes(value)
+            ? ""
+            : "none";
+
+    });
+
+});
+// ======================
+// MONAPOWER
+// ======================
+
+const ctxMona = document.getElementById('monapowerChart');
+
+new Chart(ctxMona, {
+
+    type: 'line',
+
+    data: {
+
+        labels: JSON.parse(document.getElementById('ca-monapower-years').textContent),
+
+        datasets: [{
+
+            label: "Chiffre d'affaires (DH)",
+
+            data: JSON.parse(document.getElementById('ca-monapower-values').textContent),
+
+            borderColor: '#0d6efd',
+
+            backgroundColor: 'rgba(13,110,253,0.15)',
+
+            fill: true,
+
+            tension: 0.35,
+
+            borderWidth: 3,
+
+            pointRadius: 6
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false
+
+    }
+
+});
+
+
+
+// ======================
+// MOURAD TRAITEMENT
+// ======================
+
+const ctxMourad = document.getElementById('mouradChart');
+
+new Chart(ctxMourad, {
+
+    type: 'line',
+
+    data: {
+
+        labels: JSON.parse(document.getElementById('ca-mourad-years').textContent),
+
+        datasets: [{
+
+            label: "Chiffre d'affaires (DH)",
+
+            data: JSON.parse(document.getElementById('ca-mourad-values').textContent),
+
+            borderColor: '#198754',
+
+            backgroundColor: 'rgba(25,135,84,0.15)',
+
+            fill: true,
+
+            tension: 0.35,
+
+            borderWidth: 3,
+
+            pointRadius: 6
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false
+
+    }
+
+});
+
+const projectStatusCtx = document.getElementById('projectStatusChart');
+new Chart(projectStatusCtx, {
+    type: 'doughnut',
+    data: {
+        labels: JSON.parse(document.getElementById('project-status-labels').textContent),
+        datasets: [{
+            data: JSON.parse(document.getElementById('project-status-values').textContent),
+            backgroundColor: ['#0d6efd', '#198754']
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+const monthlyExpenseCtx = document.getElementById('monthlyExpenseChart');
+new Chart(monthlyExpenseCtx, {
+    type: 'bar',
+    data: {
+        labels: JSON.parse(document.getElementById('monthly-expense-labels').textContent),
+        datasets: [{
+            label: 'Dépenses saisies (DH)',
+            data: JSON.parse(document.getElementById('monthly-expense-values').textContent),
+            backgroundColor: 'rgba(220, 53, 69, 0.7)'
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+});
+
+const tenderStatusCtx = document.getElementById('tenderStatusChart');
+new Chart(tenderStatusCtx, {
+    type: 'doughnut',
+    data: {
+        labels: JSON.parse(document.getElementById('tender-status-labels').textContent),
+        datasets: [{
+            data: JSON.parse(document.getElementById('tender-status-values').textContent),
+            backgroundColor: ['#ffc107', '#198754', '#dc3545']
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
+{% endblock %}

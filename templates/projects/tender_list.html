@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des appels d'offres - MONAPOWER{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="h3 mb-0">
+            Liste des appels d'offres
+        </h1>
+
+        <div class="d-flex gap-2">
+
+            <input
+                type="text"
+                id="searchTender"
+                class="form-control"
+                placeholder="🔍 Rechercher un appel d'offres..."
+                style="width:320px;">
+
+            <a href="{% url 'tender_add' %}" class="btn btn-primary">
+                Ajouter un appel d'offres
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table id="tenderTable" class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Référence</th>
+                    <th>Objet</th>
+                    <th>Organisme</th>
+                    <th>Estimation</th>
+                    <th>Montant proposé</th>
+                    <th>Mode de sélection</th>
+                    <th>Statut</th>
+                    <th>Date de soumission</th>
+                    <th>Date limite</th>
+                    <th>Projet associé</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tender in tenders %}
+                <tr>
+                    <td>{{ tender.reference }}</td>
+                    <td>{{ tender.objet }}</td>
+                    <td>{{ tender.organisme }}</td>
+                    <td>{{ tender.estimation|floatformat:2 }} DH</td>
+                    <td>{{ tender.montant_propose|floatformat:2 }} DH</td>
+                    <td>{{ tender.get_mode_selection_display }}</td>
+                    <td>{{ tender.get_statut_display }}</td>
+                    <td>{{ tender.date_soumission|date:"d/m/Y" }}</td>
+                    <td>{{ tender.date_limite|date:"d/m/Y"|default:"—" }}</td>
+                    <td>
+                        {% for linked_project in tender.projects.all %}
+                            <a href="{% url 'project_dashboard' linked_project.pk %}">{{ linked_project.reference }}</a>{% if not forloop.last %}, {% endif %}
+                        {% empty %}—{% endfor %}
+                    </td>
+                    <td>
+                        <a href="{% url 'tender_edit' tender.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Modifier
+                        </a>
+                        <a href="{% url 'tender_delete' tender.pk %}" class="btn btn-sm btn-outline-danger">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center text-muted">
+                        Aucun appel d'offres enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+    document.getElementById("searchTender").addEventListener("keyup", function(){
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#tenderTable tbody tr");
+
+        rows.forEach(function(row){
+
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+    </script>
+{% endblock %}

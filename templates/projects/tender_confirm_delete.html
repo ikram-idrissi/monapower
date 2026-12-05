@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer un appel d'offres - MONAPOWER{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Supprimer un appel d'offres</h1>
+
+    <div class="alert alert-warning">
+        Êtes-vous sûre de vouloir supprimer l'appel d'offres
+        <strong>{{ tender.reference }}</strong> ? Cette action est irréversible.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="{% url 'tender_list' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+{% endblock %}

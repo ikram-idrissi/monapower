@@ -1,0 +1,389 @@
+body{
+    background:#F5F7FA;
+}
+
+.navbar{
+    background:#1E3A5F !important;
+}
+
+.navbar-brand{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+    transition:0.3s;
+}
+
+.nav-link:hover{
+    color:#FFC107 !important;
+}
+
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+
+.dashboard-card{
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.dashboard-card:active{
+    transform:scale(0.98);
+}
+
+.table{
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#1E3A5F;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#EDF4FF;
+}
+
+.navbar-nav .nav-link{
+    white-space: nowrap;
+    padding:12px 18px;
+}
+
+.btn{
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:#2563EB;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#1D4ED8;
+}
+
+.btn-danger{
+    border-radius:10px;
+}
+
+h1,h2,h3{
+    color:#1E3A5F;
+    font-weight:700;
+}
+
+.dashboard-card i{
+    transition:.3s;
+}
+
+.dashboard-card:hover i{
+    transform:scale(1.2);
+}
+
+.card h2{
+    font-size:38px;
+    font-weight:700;
+}
+
+.card h5{
+    margin-top:10px;
+    color:#1E3A5F;
+}
+
+.card-header{
+    border-top-left-radius:18px !important;
+    border-top-right-radius:18px !important;
+    font-size:18px;
+}
+
+/*=========================
+      ALERTES
+=========================*/
+
+.alert-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    padding:15px 20px;
+    margin-bottom:12px;
+    background:#F8F9FA;
+    border-left:5px solid #FFC107;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.alert-item span,
+.alert-item .flex-grow-1{
+    flex:1;
+}
+
+.alert-item .btn{
+    flex-shrink:0;
+}
+
+.alert-item .flex-grow-1{
+    flex:1;
+}
+
+.alert-item .btn{
+    white-space:nowrap;
+}
+
+.alert-item:hover{
+
+    transform:translateX(5px);
+
+}
+
+.alert-warning-custom{
+
+    background:#FFF8E1;
+
+    border-left:6px solid #FFC107;
+
+}
+
+.alert-danger-custom{
+
+    background:#FDECEC;
+
+    border-left:6px solid #DC3545;
+
+}
+
+.alert-info-custom{
+
+    background:#EAF4FF;
+
+    border-left:6px solid #0D6EFD;
+
+}
+.badge{
+    font-size:14px;
+    font-weight:600;
+    border-radius:20px;
+    padding:8px 14px;
+}
+
+/*=========================
+      KPI DASHBOARD
+=========================*/
+
+.dashboard-card{
+    border:none;
+    border-radius:18px;
+    padding:22px;
+    transition:.3s;
+}
+
+.dashboard-card h4{
+    font-size:28px;
+    font-weight:700;
+    margin-top:10px;
+    color:#1E3A5F;
+}
+
+.dashboard-card h6{
+    color:#6c757d;
+    font-size:15px;
+    margin-top:10px;
+}
+
+.dashboard-card i{
+    font-size:38px;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+
+/*=========================
+   Informations projet
+=========================*/
+
+.info-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid #ECECEC;
+}
+
+.info-item span{
+    font-size:15px;
+    color:#6B7280;
+}
+
+.info-item strong{
+    font-size:16px;
+    font-weight:700;
+    color:#1E3A5F;
+}
+
+.card-body{
+    padding:30px;
+}
+
+.card h5{
+    font-size:30px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.info-item:last-child{
+    border-bottom:none;
+}
+
+.info-item span{
+    color:#6c757d;
+}
+
+.info-item strong{
+    color:#1E3A5F;
+    font-weight:600;
+}
+
+/*=========================
+    BARRES DE PROGRESSION
+=========================*/
+
+.modern-progress{
+    height:28px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#E9ECEF;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.08);
+}
+
+.modern-progress .progress-bar{
+    font-size:14px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:width .8s ease;
+}
+
+/*=========================
+      ETAT DU PROJET
+=========================*/
+
+.project-state{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    margin-top:10px;
+
+}
+
+.project-state h5{
+
+    margin:0;
+
+    font-weight:700;
+
+}
+
+.project-state small{
+
+    color:#555;
+
+}
+
+.state-success{
+
+    background:#EAF8F0;
+
+    color:#198754;
+
+}
+
+.state-warning{
+
+    background:#FFF8E1;
+
+    color:#E69500;
+
+}
+
+.state-danger{
+
+    background:#FDECEC;
+
+    color:#DC3545;
+
+}
+
+
+/*=========================
+    SUIVI ADMINISTRATIF
+=========================*/
+
+.admin-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#F8F9FA;
+
+    padding:16px 20px;
+
+    border-radius:12px;
+
+    margin-bottom:14px;
+
+    border:1px solid #E9ECEF;
+
+}
+
+.admin-item span{
+
+    font-weight:600;
+
+    color:#1E3A5F;
+
+}
+
+.admin-item input[type="checkbox"]{
+
+    width:22px;
+
+    height:22px;
+
+    cursor:pointer;
+
+}
+
+.dashboard-card{
+    min-height:240px;
+}
+
+.dashboard-card h2{
+    font-size:42px;
+}
+
+.dashboard-card h5{
+    font-size:18px;
+}

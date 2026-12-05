@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer une dépense - MONAPOWER{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Supprimer une dépense</h1>
+
+    <div class="alert alert-warning">
+        Êtes-vous sûre de vouloir supprimer la dépense <strong>{{ expense.get_categorie_display }}</strong>
+        du projet <strong>{{ expense.project.reference }}</strong> ? Cette action est irréversible.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="{% url 'expense_list' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+{% endblock %}

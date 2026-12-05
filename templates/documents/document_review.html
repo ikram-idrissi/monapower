@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Validation humaine - MONAPOWER{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-body">
+  <h1 class="h3">Validation humaine</h1>
+  <p>Vérifiez chaque valeur sur le PDF d’origine. La sortie IA n’est pas considérée comme vérifiée tant qu’une personne ne l’a pas validée.</p>
+  <a class="btn btn-outline-primary mb-3" href="{{ document.file.url }}" target="_blank" rel="noopener">Ouvrir le PDF</a>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    <button class="btn btn-primary" type="submit">Enregistrer la décision</button>
+    <a class="btn btn-outline-secondary" href="{% url 'document_processing:detail' document.pk %}">Annuler</a>
+  </form>
+</div></div>
+{% endblock %}

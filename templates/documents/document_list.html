@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Documents PDF - MONAPOWER{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h3 mb-0">Documents PDF</h1>
+  <a class="btn btn-primary" href="{% url 'document_processing:upload' %}">Déposer un PDF</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-dark"><tr><th>Type</th><th>Document</th><th>Projet</th><th>Traitement</th><th>Validation</th><th>Déposé le</th></tr></thead>
+    <tbody>
+    {% for document in documents %}
+      <tr>
+        <td>{{ document.get_document_type_display }}</td>
+        <td><a href="{% url 'document_processing:detail' document.pk %}">{{ document.file.name|cut:'documents/incoming/'|truncatechars:45 }}</a></td>
+        <td>{% if document.project %}{{ document.project.reference }}{% elif document.decompte %}{{ document.decompte.project.reference }}{% else %}—{% endif %}</td>
+        <td>{{ document.get_processing_status_display }}{% if document.error_message %}<div class="small text-danger">{{ document.error_message }}</div>{% endif %}</td>
+        <td>{{ document.get_review_status_display }}</td>
+        <td>{{ document.created_at|date:'d/m/Y H:i' }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="text-center text-muted py-4">Aucun document. Déposez un PDF pour lancer son traitement Azure.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

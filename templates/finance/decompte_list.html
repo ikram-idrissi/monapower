@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des décomptes - MONAPOWER{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="h3 mb-0">
+            Liste des décomptes
+        </h1>
+
+        <div class="d-flex gap-2">
+
+            <input
+                type="text"
+                id="searchDecompte"
+                class="form-control"
+                placeholder="🔍 Rechercher un décompte..."
+                style="width:320px;">
+
+            <a href="{% url 'decompte_add' %}" class="btn btn-primary">
+                Ajouter un décompte
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table id="decompteTable" class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Projet</th>
+                    <th>Numéro du décompte</th>
+                    <th>Date de début</th>
+                    <th>Date de fin</th>
+                    <th>Montant cumulé</th>
+                    <th>Facture envoyée</th>
+                    <th>Document PDF</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for decompte in decomptes %}
+                <tr>
+                    <td>{{ decompte.project.reference }}</td>
+                    <td>{{ decompte.numero }}</td>
+                    <td>{{ decompte.date_debut|date:"d/m/Y" }}</td>
+                    <td>{{ decompte.date_fin|date:"d/m/Y" }}</td>
+                    <td>{{ decompte.montant_cumule }}</td>
+                    <td>
+                        {% if decompte.document_pdf %}
+                            <a href="{{ decompte.document_pdf.url }}" target="_blank" rel="noopener">Consulter</a>
+                            <a href="{{ decompte.document_pdf.url }}" download>Télécharger</a>
+                        {% else %}
+                            <span class="text-muted">Aucun document</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if decompte.facture_envoyee %}
+                            Oui
+                        {% else %}
+                            Non
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'decompte_edit' decompte.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Modifier
+                        </a>
+                        <a href="{% url 'decompte_delete' decompte.pk %}" class="btn btn-sm btn-outline-danger">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        Aucun décompte enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+    document.getElementById("searchDecompte").addEventListener("keyup", function(){
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#decompteTable tbody tr");
+
+        rows.forEach(function(row){
+
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+    </script>
+{% endblock %}

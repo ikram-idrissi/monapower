@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des projets - MONAPOWER{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="h3 mb-0">Liste des projets</h1>
+
+        <div class="d-flex gap-2">
+
+            <input
+                type="text"
+                id="searchProject"
+                class="form-control"
+                placeholder="🔍 Rechercher un projet..."
+                style="width:300px;">
+
+            <a href="{% url 'project_add' %}" class="btn btn-primary">
+                Ajouter un projet
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+        <table id="projectTable" class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Référence</th>
+                    <th>Objet</th>
+                    <th>Maître d'ouvrage</th>
+                    <th>Responsable</th>
+                    <th>Budget du marché</th>
+                    <th>Date de commencement</th>
+                    <th>Avancement</th>
+                    <th>Durée du projet (mois)</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                <tr>
+                    <td>{{ project.reference }}</td>
+                    <td>{{ project.objet }}</td>
+                    <td>{{ project.maitre_ouvrage }}</td>
+                    <td>{{ project.responsable|default:"—" }}</td>
+                    <td>{{ project.montant_marche|floatformat:2 }} DH</td>
+                    <td>{{ project.date_commencement|date:"d/m/Y" }}</td>
+                    <td>{% if project.avancement != None %}{{ project.avancement|floatformat:0 }} %{% else %}—{% endif %}</td>
+                    <td>{{ project.duree_mois }}</td>
+                    <td>{{ project.get_statut_display }}</td>
+                    <td>
+                        <a href="{% url 'project_edit' project.pk %}" class="btn btn-sm btn-outline-secondary">
+                            Modifier
+                        </a>
+                        <a href="{% url 'project_delete' project.pk %}" class="btn btn-sm btn-outline-danger">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center text-muted">
+                        Aucun projet enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+
+    document.getElementById("searchProject").addEventListener("keyup", function(){
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#projectTable tbody tr");
+
+        rows.forEach(function(row){
+
+            row.style.display = row.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+    </script>
+{% endblock %}

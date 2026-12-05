@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Modifier un décompte{% else %}Ajouter un décompte{% endif %} - MONAPOWER
+{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">
+        {% if form.instance.pk %}
+            Modifier un décompte
+        {% else %}
+            Ajouter un décompte
+        {% endif %}
+    </h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.instance.document_pdf %}
+            <p>Document actuel :
+                <a href="{{ form.instance.document_pdf.url }}" target="_blank" rel="noopener">Consulter le PDF</a>
+            </p>
+        {% endif %}
+        {{ form.as_p }}
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{% url 'decompte_list' %}" class="btn btn-outline-secondary">Retour</a>
+        </div>
+    </form>
+{% endblock %}
